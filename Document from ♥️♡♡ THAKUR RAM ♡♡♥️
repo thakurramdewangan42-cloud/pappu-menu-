@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pappu Cake House मेन्यू</title>
+<meta name="claude:search" content="Pappu Cake House & Fast Food का मोबाइल QR मेन्यू। ग्राहक आइटम जोड़ते हैं, कुल बिल देखते हैं और व्हाट्सऐप पर ऑर्डर भेजते हैं। A mobile restaurant menu with add buttons and WhatsApp ordering.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b1a10;--mute:#7a6655;--red:#a3271b;--line:#eadbc4;--yellow:#f7b32b;--green:#12743f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;padding-bottom:110px}
+main,header>div,nav>div{max-width:560px;margin:auto}
+h1,h2{font-family:'Baloo 2',Mukta,sans-serif;margin:0}
+header{background:var(--red);color:#fff8ec;padding:22px 16px 16px;text-align:center;border-bottom:6px solid var(--yellow)}
+h1{font-size:1.7rem;font-weight:800;line-height:1.3}
+header p{margin:2px 0 0}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav>div{display:flex;gap:8px;overflow-x:auto;padding:10px 16px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font:600 15px Mukta,sans-serif;color:var(--ink)}
+main{padding:0 16px}
+h2{color:var(--red);font-size:1.35rem;padding-top:64px;margin-top:-44px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.info{flex:1;min-width:0}.info b{display:block;font-weight:600;font-size:1.05rem}.info span{color:var(--mute);font-weight:600}
+.add,.step{width:96px;height:40px;border-radius:10px;border:2px solid var(--green);font:600 16px Mukta,sans-serif}
+.add{background:var(--card);color:var(--green)}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--green);color:#fff}
+.step button{border:0;background:none;color:#fff;font-size:22px;width:34px;height:36px}
+label{display:block;font-weight:600;margin:20px 0 0}
+input,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:10px;font:16px Mukta,sans-serif;background:var(--card);color:var(--ink)}
+small{display:block;color:var(--mute);text-align:center;margin:18px 0}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:3}
+#order{display:block;max-width:528px;margin:auto;background:var(--green);color:#fff;text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:600;font-size:1.1rem}
+#order[aria-disabled=true]{background:#8d8275}
+</style>
+</head>
+<body>
+<header><div><h1 id="name"></h1><p id="tag"></p></div></header>
+<nav><div id="cats"></div></nav>
+<main>
+<div id="menu"></div>
+<label>टेबल नंबर<input id="table" inputmode="numeric" placeholder="जैसे 4"></label>
+<label>खास निर्देश<textarea id="note" rows="2" placeholder="जैसे: कम तीखा"></textarea></label>
+<section id="pay" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:24px;text-align:center">
+<h2 style="padding:0;margin:0">UPI पेमेंट</h2>
+<p style="margin:4px 0">नाम: <b>Thakur Ram</b><br>UPI ID: <b style="user-select:all">8120451647@ptyes</b></p>
+<button type="button" id="copy" class="add" style="width:100%">UPI ID कॉपी करें</button>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACfUlEQVR4Xu1a2W6DMBA0Vf//l13NYQf6kI6loiSwEyUtwVriYfbwmq23EF/huFYjIxSfCYqlBMVSgjNY+saFN129b61v/Gi9bb01HOhMRcUQ5JN8NbEIHnEsRseZ4jOE+IRCoUd+zDcJ1ZniM4T5HA5PRkXg70LqjGhzdZsdbu7XiKoDV5/7M+Rztz4lxg1s0sORhxRBp0xzm3ceKT6dxpnj+dLfw5k7s5TPnaRN6IiJvuLnDjmfHImQ2dpGlcLb4eldx/R/nli0GeF6Nh+KdKU0eEAItUw15npzP2NGc31EMXJlpArUmV7ZqdZHKXyPkMgni51lKN4d34rOU+7mGQp5A5tkchuub30ioLp64s15g98Z4bW/85HfXSjtM76aIwoCL/6dr2Vp8eqPzM5crrwOdbLXZMoXbUa4rk2ETKmR4RIVPfK7S/vy9xRDIR1sSo9QphqfWiP54Lpa+huLcweX1OYsPv0Pv/ZqdNFmhMvaZGMJrLKKR8FEFun1xmXnHmB17tPVXYM6cCK3I65WvRRwLriJpAbd6MWPRacSVOlzVZ9cHUGGCqTyc2hULVGVU/k9uv1IRUuV7czmEqhbTbV/tKCQ4c5z2409+tH/1EGt33OPe+xhmrjdAvRYPeU27zyS/bq5n7lzdm8hqYqq9XuKw/MhM5sjCanp5McaKh+FkL9r28jpaAbQ2Vyu+jNkc2Yu10R2ePfo1QHVomklxy1fPcBn2tSekatPBFa056teWribh+dtqMOu7pK7yLMYXbD5mVp6hnxGh+dD1GayInc1aMXPICId1u/E2CL2HqcWnrOgz23eeeTx+ZD/0fyd+ay5JyiWEhRLCV7L0g9a4Oqf+pyCUwAAAABJRU5ErkJggg==" alt="UPI QR कोड" style="width:220px;max-width:100%;image-rendering:pixelated;margin-top:10px">
+<p style="margin:4px 0;color:var(--mute)">दूसरे फ़ोन से QR स्कैन करें, या ID कॉपी करके अपने UPI ऐप में पेमेंट करें। पेमेंट के बाद स्क्रीन काउंटर पर दिखाएँ।</p>
+</section>
+</main>
+<div id="bar"><a id="order" target="_blank" rel="noopener"></a></div>
+<script>
+// ===== यहाँ अपनी जानकारी बदलें =====
+const NAME = "PAPPU CAKE HOUSE & FAST FOOD";
+const TAGLINE = "देसी स्वाद, ताज़ा खाना";
+const WHATSAPP = "918120451647"; // देश कोड के साथ, सिर्फ़ अंक: "91XXXXXXXXXX"
+const MENU = {
+ "South Indian": [["Plain Dosa",50],["Masala Dosa",70],["Cutting Dosa",90],["Uttapam",100],["Paneer Dosa",100]],
+ "Snacks & Starters": [["Sahi Petro",130],["Cheese Boll",120],["Bread Roll",70],["Cheese Pasta Sticks",70],["Pyaji Pakoda",50],["Crispy Corn",120],["Paneer Chilli",130],["Chana Chilli",120],["Soya Chilli",120],["Chana Roast",80],["French Fries",60]],
+ "Pasta": [["Veg Pasta",50],["White Sauce Pasta",60],["Red Sauce Pasta",60]],
+ "Maggie": [["Veg Maggie",50],["Cheese Maggie",70]],
+ "Breakfast & Nashta": [["Ukhama",40],["Namkin Sewai",40],["Mitha Sewai",50],["Sabudana Bda",40],["Sabudana Poha",50],["Poha",20]],
+ "Paratha & Indian Food": [["Plain Paratha",40],["Aalu Paratha",50],["Paneer Paratha",100],["Gobhi Paratha",60],["Methi Paratha",50],["Puri Sabji",40],["Chhole Bhature",60]],
+ "Pizza": [["Onion Cheese Pizza",110],["Paneer Cheese Pizza",130],["Mix Cheese Pizza",120],["Corn Cheese Pizza",110],["Capsicum Cheese Pizza",110],["Double Cheese Pizza",170]],
+ "Sandwich": [["Aalu Sandwich",70],["Veg Sandwich",90],["Corn Cheese Sandwich",100],["Chocolate Sandwich",100]],
+ "Rice": [["Veg Pulao",100]],
+ "Drinks": [["Tea",10],["Lemon Tea",10],["Coffee",20],["Lassi",25],["Masala Cold Drink",40],["Cold Coffee",50]],
+};
+// ===================================
+const $ = id => document.getElementById(id);
+let cart = {};
+const price = {};
+document.title = NAME + " मेन्यू";
+$("name").textContent = NAME; $("tag").textContent = TAGLINE;
+Object.entries(MENU).forEach(([cat, items], i) => {
+  const tab = document.createElement("button");
+  tab.textContent = cat;
+  tab.onclick = () => $("c"+i).scrollIntoView({behavior:"smooth"});
+  $("cats").append(tab);
+  const h = document.createElement("h2"); h.id = "c"+i; h.textContent = cat; $("menu").append(h);
+  items.forEach(([n, p]) => {
+    price[n] = p;
+    const row = document.createElement("div"); row.className = "item";
+    row.innerHTML = `<div class="info"><b>${n}</b><span>₹${p}</span></div><div data-n="${n}"></div>`;
+    $("menu").append(row);
+  });
+});
+function save(){ try{ localStorage.setItem("dhaba", JSON.stringify(state())) }catch(e){} }
+function state(){ return {cart, table:$("table").value, note:$("note").value} }
+function draw(){
+  document.querySelectorAll("[data-n]").forEach(el => {
+    const n = el.dataset.n, q = cart[n];
+    el.innerHTML = q
+      ? `<div class="step"><button data-d="-1" aria-label="${n} घटाएँ">−</button>${q}<button data-d="1" aria-label="${n} बढ़ाएँ">+</button></div>`
+      : `<button class="add" data-d="1" aria-label="${n} जोड़ें">ऐड +</button>`;
+  });
+  update();
+}
+function update(){
+  const list = Object.entries(cart);
+  const total = list.reduce((s,[n,q]) => s + q*price[n], 0);
+  const count = list.reduce((s,[,q]) => s + q, 0);
+  const a = $("order");
+  a.textContent = count ? `व्हाट्सऐप पर ऑर्डर करें · ${count} आइटम · ₹${total}` : "ऑर्डर के लिए आइटम जोड़ें";
+  a.setAttribute("aria-disabled", !count);
+  if(!count){ a.removeAttribute("href"); save(); return }
+  const msg = [`*${NAME} - नया ऑर्डर*`, `टेबल: ${$("table").value || "-"}`, "",
+    ...list.map(([n,q]) => `${q} × ${n} = ₹${q*price[n]}`), "", `*कुल: ₹${total}*`,
+    $("note").value ? `निर्देश: ${$("note").value}` : ""].join("\n").trim();
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  save();
+}
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if(!b) return;
+  const n = b.closest("[data-n]").dataset.n;
+  cart[n] = (cart[n]||0) + Number(b.dataset.d);
+  if(cart[n] <= 0) delete cart[n];
+  draw();
+});
+$("table").oninput = $("note").oninput = update;
+function start(d){
+  if(!d || !d.cart){ try{ d = JSON.parse(localStorage.getItem("dhaba")) }catch(e){} }
+  if(d && d.cart){
+    for(const [n,q] of Object.entries(d.cart)) if(n in price) cart[n] = q;
+    $("table").value = d.table || ""; $("note").value = d.note || "";
+  }
+  draw();
+}
+$("copy").onclick = async () => {
+  try{ await navigator.clipboard.writeText("8120451647@ptyes"); $("copy").textContent = "कॉपी हो गया ✓" }
+  catch(e){ $("copy").textContent = "ID को दबाकर रखें और कॉपी करें" }
+};
+window.claude?.hot?.snapshot(state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
